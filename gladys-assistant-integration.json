@@ -4,78 +4,101 @@
   "name": "MeshCore",
   "description": {
     "en": "MeshCore LoRa mesh network: nodes, messages, battery, signal quality",
-    "fr": "Intégration MeshCore pour Gladys Assistant.",
-    "de": "MeshCore-Integration für Gladys Assistant.",
-    "es": "Integración de MeshCore para Gladys Assistant."
+    "fr": "Réseau maillé LoRa MeshCore : nœuds, messages, batterie, qualité du signal",
+    "de": "MeshCore-LoRa-Mesh: Knoten, Nachrichten, Akku und Signalqualität",
+    "es": "Red mallada LoRa MeshCore: nodos, mensajes, batería y calidad de señal"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-meshcore:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-meshcore/main/cover.png",
   "categories": ["protocols", "notifications"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Connect a MeshCore companion radio running the WiFi firmware: enter its IP address on your network. The integration talks to it locally, nothing goes through the cloud.",
+        "fr": "Connectez une radio compagnon MeshCore avec le firmware WiFi : saisissez son adresse IP sur votre réseau. L'intégration lui parle en local, rien ne passe par le cloud.",
+        "de": "Verbinden Sie ein MeshCore-Companion-Funkgerät mit WLAN-Firmware: Geben Sie seine IP-Adresse im Netzwerk ein. Die Kommunikation erfolgt lokal, nichts läuft über die Cloud.",
+        "es": "Conecte una radio compañera MeshCore con el firmware WiFi: introduzca su dirección IP en su red. La integración habla con ella en local, nada pasa por la nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/meshcore-dev/MeshCore",
+          "label": {
+            "en": "MeshCore project",
+            "fr": "Projet MeshCore",
+            "de": "MeshCore-Projekt",
+            "es": "Proyecto MeshCore"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Radio address",
+        "fr": "Adresse de la radio",
+        "de": "Adresse des Funkgeräts",
+        "es": "Dirección de la radio"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or host name of the companion radio.",
+        "fr": "Adresse IP ou nom d’hôte de la radio compagnon.",
+        "de": "IP-Adresse oder Hostname des Companion-Funkgeräts.",
+        "es": "Dirección IP o nombre de host de la radio compañera."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "TCP port",
+        "fr": "Port TCP",
+        "de": "TCP-Port",
+        "es": "Puerto TCP"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "TCP port of the companion radio (5000 by default).",
+        "fr": "Port TCP de la radio compagnon (5000 par défaut).",
+        "de": "TCP-Port des Companion-Funkgeräts (Standard 5000).",
+        "es": "Puerto TCP de la radio compañera (5000 por defecto)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 5000,
+      "min": 1,
+      "max": 65535
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often battery and nodes are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la batterie et des nœuds, en secondes (une minute minimum).",
+        "de": "Wie oft Akku und Knoten gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de batería y nodos, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +108,297 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "message_received",
+      "label": {
+        "en": "Message received",
+        "fr": "Message reçu",
+        "de": "Nachricht empfangen",
+        "es": "Mensaje recibido"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The radio received a direct message from a node.",
+        "fr": "La radio a reçu un message direct d’un nœud.",
+        "de": "Das Funkgerät hat eine Direktnachricht von einem Knoten empfangen.",
+        "es": "La radio recibió un mensaje directo de un nodo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Radio",
+            "fr": "Radio",
+            "de": "Funkgerät",
+            "es": "Radio"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "sender",
+          "type": "string",
+          "label": {
+            "en": "Sender name",
+            "fr": "Nom de l’expéditeur",
+            "de": "Name des Absenders",
+            "es": "Nombre del remitente"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "sender",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Sender",
+            "fr": "Expéditeur",
+            "de": "Absender",
+            "es": "Remitente"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Message text",
+            "fr": "Texte du message",
+            "de": "Nachrichtentext",
+            "es": "Texto del mensaje"
+          }
+        },
+        {
+          "key": "snr",
+          "type": "number",
+          "label": {
+            "en": "Signal-to-noise ratio (dB)",
+            "fr": "Rapport signal/bruit (dB)",
+            "de": "Signal-Rausch-Verhältnis (dB)",
+            "es": "Relación señal/ruido (dB)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Radio battery low",
+        "fr": "Batterie de la radio faible",
+        "de": "Akku des Funkgeräts schwach",
+        "es": "Batería de la radio baja"
+      },
+      "description": {
+        "en": "The radio battery fell below 20 %.",
+        "fr": "La batterie de la radio est passée sous 20 %.",
+        "de": "Der Akku des Funkgeräts ist unter 20 % gefallen.",
+        "es": "La batería de la radio bajó del 20 %."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Radio",
+            "fr": "Radio",
+            "de": "Funkgerät",
+            "es": "Radio"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "node_discovered",
+      "label": {
+        "en": "New node discovered",
+        "fr": "Nouveau nœud découvert",
+        "de": "Neuer Knoten entdeckt",
+        "es": "Nuevo nodo descubierto"
+      },
+      "description": {
+        "en": "The radio heard a node it did not know yet.",
+        "fr": "La radio a entendu un nœud qu’elle ne connaissait pas.",
+        "de": "Das Funkgerät hat einen bisher unbekannten Knoten gehört.",
+        "es": "La radio oyó un nodo que no conocía."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Radio",
+            "fr": "Radio",
+            "de": "Funkgerät",
+            "es": "Radio"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "node",
+          "type": "string",
+          "label": {
+            "en": "Node name",
+            "fr": "Nom du nœud",
+            "de": "Knotenname",
+            "es": "Nombre del nodo"
+          }
+        },
+        {
+          "key": "node_type",
+          "type": "string",
+          "label": {
+            "en": "Node type",
+            "fr": "Type de nœud",
+            "de": "Knotentyp",
+            "es": "Tipo de nodo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "send_message",
+      "label": {
+        "en": "Send a mesh message",
+        "fr": "Envoyer un message mesh",
+        "de": "Mesh-Nachricht senden",
+        "es": "Enviar un mensaje mesh"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Send a direct text message to a node of the mesh.",
+        "fr": "Envoie un message texte direct à un nœud du réseau mesh.",
+        "de": "Sendet eine Direktnachricht an einen Knoten im Mesh.",
+        "es": "Envía un mensaje de texto directo a un nodo de la malla."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "recipient",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Node name",
+            "fr": "Nom du nœud",
+            "de": "Knotenname",
+            "es": "Nombre del nodo"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Nachricht",
+            "es": "Mensaje"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Message sent",
+            "fr": "Message envoyé",
+            "de": "Nachricht gesendet",
+            "es": "Mensaje enviado"
+          }
+        },
+        {
+          "key": "recipient",
+          "type": "string",
+          "label": {
+            "en": "Node reached",
+            "fr": "Nœud destinataire",
+            "de": "Empfängerknoten",
+            "es": "Nodo destinatario"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_radio",
+      "label": {
+        "en": "Refresh the radio",
+        "fr": "Rafraîchir la radio",
+        "de": "Funkgerät aktualisieren",
+        "es": "Actualizar la radio"
+      },
+      "description": {
+        "en": "Read the battery and the known nodes now.",
+        "fr": "Lit tout de suite la batterie et les nœuds connus.",
+        "de": "Liest sofort Akku und bekannte Knoten.",
+        "es": "Lee ahora la batería y los nodos conocidos."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "boolean",
+          "label": {
+            "en": "Refreshed",
+            "fr": "Rafraîchi",
+            "de": "Aktualisiert",
+            "es": "Actualizado"
+          }
+        },
+        {
+          "key": "nodes",
+          "type": "number",
+          "label": {
+            "en": "Known nodes",
+            "fr": "Nœuds connus",
+            "de": "Bekannte Knoten",
+            "es": "Nodos conocidos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "mesh_status",
+      "label": {
+        "en": "MeshCore status",
+        "fr": "État MeshCore",
+        "de": "MeshCore-Status",
+        "es": "Estado de MeshCore"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, known nodes, link state and last message.",
+        "fr": "Batterie, nœuds connus, état du lien et dernier message.",
+        "de": "Akku, bekannte Knoten, Verbindungsstatus und letzte Nachricht.",
+        "es": "Batería, nodos conocidos, estado del enlace y último mensaje."
+      },
+      "icon": "radio",
+      "action_timeout_seconds": 30
     }
   ]
 }
