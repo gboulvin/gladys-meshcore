@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the MeshCore integration, created from the Gladys JavaScript template.
+- Local connection to a MeshCore companion radio over TCP (WiFi firmware): one device with battery level and voltage, known nodes, SNR and text of the last message.
+- Scene triggers `message_received`, `battery_low` and `node_discovered`, scene actions `send_message` and `refresh_radio`, and the `mesh_status` dashboard widget.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template's demo devices, weather driver, scenes and widget.
+
+### Notes
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-meshcore/commits/main
