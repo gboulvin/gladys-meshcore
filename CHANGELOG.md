@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - First version of the MeshCore integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-meshcore/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-meshcore/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-meshcore/releases/tag/v1.1.0
